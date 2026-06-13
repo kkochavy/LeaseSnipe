@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#12DB33" />
+    <meta
+      name="description"
+      content="LeaseSnipe helps Aventura shoppers find, compare, and save the strongest local car lease deals."
+    />
+    <title>LeaseSnipe</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css?v=11" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <button class="icon-button ghost" id="profileShortcut" type="button" aria-label="Open profile">
+          <span class="avatar">LS</span>
+        </button>
+        <div class="brand-lockup" aria-label="LeaseSnipe">
+          <span class="brand-dot"></span>
+          <div>
+            <strong>LeaseSnipe</strong>
+            <span>Aventura to Miami Beach</span>
+          </div>
+        </div>
+        <button class="icon-button" id="openFilters" type="button" aria-label="Open search filters">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h10M18 7h2M4 17h2M10 17h10M7 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM17 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+          </svg>
+        </button>
+      </header>
+
+      <main class="screen-stack">
+        <section class="screen active" id="screen-discover" aria-label="Discover lease deals">
+          <div class="hero-strip">
+            <div>
+              <p class="eyebrow">Snipe list</p>
+              <h1>Best lease shots from Aventura to Miami Beach.</h1>
+              <p id="personalizedLine">Ranked by payment, incentives, terms, distance, and lease value.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="primary-action" id="startOnboarding" type="button">Tune Matches</button>
+              <button class="secondary-action" data-score="top" type="button">How Score Works</button>
+            </div>
+          </div>
+
+          <div class="quick-stats" id="quickStats"></div>
+          <div class="coverage-note">June 2026 sample coverage for the Aventura to Miami Beach corridor. Live dealer feed not connected yet.</div>
+
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h2>Recommended Deals</h2>
+            </div>
+            <button class="text-action" data-tab-jump="search" type="button">View all</button>
+          </div>
+
+          <div class="deal-feed" id="discoverFeed"></div>
+        </section>
+
+        <section class="screen" id="screen-search" aria-label="Search lease deals">
+          <div class="search-panel">
+            <label class="search-box" for="searchInput">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m21 21-4.4-4.4M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" />
+              </svg>
+              <input id="searchInput" type="search" placeholder="Search model, brand, dealer" autocomplete="off" />
+            </label>
+            <div class="preset-menu">
+              <label class="preset-select-wrap" for="profilePreset">
+                <span>Sniper Profile</span>
+                <select id="profilePreset"></select>
+              </label>
+              <button class="add-profile-action" id="newProfilePreset" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                <span>Add Profile</span>
+              </button>
+            </div>
+            <div class="filter-row" id="brandFilters"></div>
+            <div class="range-grid">
+              <label>
+                <span>Max monthly</span>
+                <strong class="editable-value" id="paymentLabel" title="Double-click to type an exact amount">$650</strong>
+                <input id="paymentFilter" type="range" min="250" max="950" step="25" value="650" />
+              </label>
+              <label>
+                <span>Min score</span>
+                <strong class="editable-value" id="scoreLabel" title="Double-click to type an exact score">70</strong>
+                <input id="scoreFilter" type="range" min="20" max="96" step="1" value="40" />
+              </label>
+            </div>
+            <div class="segmented" id="typeFilters" aria-label="Vehicle type filters"></div>
+          </div>
+          <div class="results-meta" id="resultsMeta"></div>
+          <div class="deal-feed" id="searchResults"></div>
+        </section>
+
+        <section class="screen" id="screen-saved" aria-label="Saved lease deals">
+          <div class="section-heading standalone">
+            <div>
+              <p class="eyebrow">Saved</p>
+              <h2>Your Shortlist</h2>
+            </div>
+            <button class="text-action" id="clearSaved" type="button">Clear</button>
+          </div>
+          <div class="deal-feed" id="savedDeals"></div>
+        </section>
+
+        <section class="screen" id="screen-compare" aria-label="Compare lease deals">
+          <div class="section-heading standalone">
+            <div>
+              <p class="eyebrow">Compare</p>
+              <h2>Side-by-side Picks</h2>
+            </div>
+            <button class="text-action" id="clearCompare" type="button">Reset</button>
+          </div>
+          <div class="compare-zone" id="compareZone"></div>
+        </section>
+
+        <section class="screen" id="screen-profile" aria-label="Profile and preferences">
+          <div class="profile-hero">
+            <div class="avatar large">LS</div>
+            <div>
+              <p class="eyebrow">Local market</p>
+              <h2>Aventura Lease Hunter</h2>
+              <p id="profileSummary">Your preferences personalize the snipe score.</p>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button class="primary-action" id="editPreferences" type="button">Edit Preferences</button>
+            <button class="secondary-action" id="resetApp" type="button">Reset App</button>
+          </div>
+
+          <div class="insight-list" id="profileInsights"></div>
+
+          <div class="calculator">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Lease math</p>
+                <h2>Quick Payment Check</h2>
+              </div>
+            </div>
+            <div class="calc-grid">
+              <label>MSRP <input id="calcMsrp" type="number" value="44500" /></label>
+              <label>Sale Price <input id="calcSale" type="number" value="40500" /></label>
+              <label>Down Payment <input id="calcDown" type="number" value="2500" /></label>
+              <label>Term <input id="calcTerm" type="number" value="36" /></label>
+            </div>
+            <div class="calc-result" id="calcResult"></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-tab="discover" type="button" aria-label="Discover">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 6.2L21 12l-6.2 2.8L12 21l-2.8-6.2L3 12l6.2-2.8L12 3Z" /></svg>
+          <span>Discover</span>
+        </button>
+        <button class="nav-item" data-tab="search" type="button" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.4-4.4M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" /></svg>
+          <span>Search</span>
+        </button>
+        <button class="nav-item" data-tab="saved" type="button" aria-label="Saved">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z" /></svg>
+          <span>Saved</span>
+        </button>
+        <button class="nav-item" data-tab="compare" type="button" aria-label="Compare">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M4 8h6M14 8h6M4 16h6M14 16h6" /></svg>
+          <span>Compare</span>
+        </button>
+        <button class="nav-item" data-tab="profile" type="button" aria-label="Profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0" /></svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <dialog class="onboarding-modal" id="onboardingModal">
+      <form method="dialog" class="onboarding-card" id="onboardingForm">
+        <div class="modal-top">
+          <div>
+            <p class="eyebrow">LeaseSnipe setup</p>
+            <h2>Snipe the best lease deal before anyone else.</h2>
+          </div>
+          <button class="icon-button ghost" id="closeOnboarding" type="button" aria-label="Close setup">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <label>ZIP Code <input id="prefZip" name="zip" inputmode="numeric" maxlength="5" value="33180" /></label>
+          <label>Search Radius <input id="prefRadius" name="radius" type="range" min="5" max="22" value="22" /></label>
+          <label>Budget <input id="prefBudget" name="budget" type="number" min="250" max="2000" value="650" /></label>
+          <label>Target Monthly <input id="prefPayment" name="payment" type="number" min="199" max="1500" value="525" /></label>
+          <label>Mileage <select id="prefMileage" name="mileage"><option>10,000</option><option selected>12,000</option><option>15,000</option></select></label>
+          <label>Lease Term <select id="prefTerm" name="term"><option>24</option><option selected>36</option><option>39</option></select></label>
+          <label>Down Payment <select id="prefDown" name="down"><option>$0</option><option selected>$2,500</option><option>$3,999</option></select></label>
+        </div>
+
+        <div class="choice-group">
+          <span>Preferred Brands</span>
+          <div class="pill-cloud" id="brandChoices"></div>
+        </div>
+        <div class="choice-group">
+          <span>Vehicle Types</span>
+          <div class="pill-cloud" id="typeChoices"></div>
+        </div>
+
+        <button class="primary-action full" value="save" type="submit">Save My Snipe Profile</button>
+      </form>
+    </dialog>
+
+    <dialog class="score-modal" id="scoreModal">
+      <div class="score-card">
+        <div class="modal-top">
+          <div>
+            <p class="eyebrow">Trust layer</p>
+            <h2>How the score is calculated</h2>
+          </div>
+          <button class="icon-button ghost" id="closeScoreModal" type="button" aria-label="Close score explainer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <div id="scoreModalBody"></div>
+      </div>
+    </dialog>
+
+    <dialog class="profile-modal" id="profileModal">
+      <form method="dialog" class="profile-card" id="profileForm">
+        <div class="modal-top">
+          <div>
+            <p class="eyebrow">Sniper profile</p>
+            <h2>Name this search</h2>
+          </div>
+          <button class="icon-button ghost" id="closeProfileModal" type="button" aria-label="Close profile setup">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <label class="profile-name-field" for="profileNameInput">
+          <span>Profile name</span>
+          <input id="profileNameInput" maxlength="36" placeholder="Weekend SUV search" />
+        </label>
+        <button class="primary-action full" type="submit">Add Profile</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js?v=11"></script>
+  </body>
+</html>

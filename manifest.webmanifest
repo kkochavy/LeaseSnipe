@@ -1,0 +1,16 @@
+{
+  "name": "LeaseSnipe",
+  "short_name": "LeaseSnipe",
+  "description": "Snipe the best lease deal from Aventura to Miami Beach.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#12DB33",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2312DB33'/%3E%3Cpath d='M96 30l18 42 44 18-44 18-18 54-18-54-44-18 44-18 18-42z' fill='%23111111'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
